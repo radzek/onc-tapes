@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ONC TAPES</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--muted:#929292;--red:#e53945}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 18px 150px}
+header{display:flex;justify-content:space-between;margin-bottom:30px}
+.logo{font-size:21px;font-weight:850;letter-spacing:2px}
+.tag{color:var(--muted);font-size:11px}
+h1{font-size:30px;line-height:1.1;margin:22px 0 8px}
+p{color:var(--muted)}
+input{width:100%;padding:16px;border:1px solid #303030;border-radius:14px;background:#171717;color:white;font-size:16px}
+.section{margin-top:28px}
+#results{display:grid;gap:10px;margin-top:16px}
+.track{display:flex;align-items:center;gap:12px;background:var(--panel);padding:10px;border-radius:14px}
+.cover{width:58px;height:58px;border-radius:9px;object-fit:cover;background:#282828}
+.meta{min-width:0;flex:1}
+.name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artist{color:var(--muted);font-size:13px;margin-top:4px}
+button{border:0;background:var(--red);color:white;border-radius:999px;padding:11px 15px;font-weight:700}
+.small{font-size:11px;color:var(--muted);margin-top:5px}
+.empty{color:var(--muted);padding:22px 4px;text-align:center}
+.player{position:fixed;bottom:0;left:0;right:0;background:#171717f2;border-top:1px solid #303030;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}
+.player-inner{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center}
+.now{min-width:0;flex:1}
+audio{width:100%;height:34px;margin-top:6px}
+.notice{font-size:12px;color:#aaa;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">ONC<span style="color:var(--red)">.</span> TAPES</div>
+<div class="tag">INDEPENDENT MUSIC</div>
+</header>
+<h1>Your music.<br>Your frequency.</h1>
+<p>Discover independent music.</p>
+<div class="section">
+<input id="query" type="search" placeholder="Трек, исполнитель или жанр…">
+<div id="results"><div class="empty">Введи название трека или исполнителя</div></div>
+</div>
+<div class="notice">Music catalog powered by Jamendo. Track licenses may vary.</div>
+</main>
+<div class="player">
+<div class="player-inner">
+<div class="now">
+<div class="name" id="nowName">Ничего не играет</div>
+<div class="artist" id="nowArtist">Выбери трек из поиска</div>
+<audio id="audio" controls preload="none"></audio>
+</div>
+</div>
+</div>
+<script>
+const query=document.getElementById('query');
+const results=document.getElementById('results');
+const audio=document.getElementById('audio');
+let debounce;
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function search(q){
+if(q.trim().length<2){
+results.innerHTML='<div class="empty">Введи минимум два символа</div>';
+return;
+}
+results.innerHTML='<div class="empty">Ищем музыку…</div>';
+try{
+const r=await fetch('/api/search?q='+encodeURIComponent(q));
+const data=await r.json();
+if(!r.ok)throw new Error(data.detail||'Ошибка поиска');
+if(!data.results.length){
+results.innerHTML='<div class="empty">Ничего не найдено</div>';
+return;
+}
+results.innerHTML=data.results.map((t,i)=>`
+<div class="track">
+<img class="cover" src="${esc(t.image)}" alt="">
+<div class="meta">
+<div class="name">${esc(t.name)}</div>
+<div class="artist">${esc(t.artist)}</div>
+<div class="small">Источник: ${esc(t.source)}</div>
+</div>
+<button data-index="${i}">▶</button>
+</div>`).join('');
+[...results.querySelectorAll('button')].forEach(b=>b.addEventListener('click',()=>{
+const t=data.results[Number(b.dataset.index)];
+if(!t.audio)return;
+audio.src=t.audio;
+document.getElementById('nowName').textContent=t.name;
+document.getElementById('nowArtist').textContent=t.artist;
+audio.play().catch(()=>alert('Не удалось запустить трек'));
+}));
+}catch(e){
+results.innerHTML='<div class="empty">'+esc(e.message)+'</div>';
+}
+}
+query.addEventListener('input',()=>{
+clearTimeout(debounce);
+debounce=setTimeout(()=>search(query.value),400);
+});
+</script>
+</body>
+</html>
