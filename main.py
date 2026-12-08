@@ -24,7 +24,70 @@ async def health():
     return {"ok": True}
 
 
+def normalize_tracks(items):
+    results = []
+    for track in items:
+        licenses = track.get("licenses") or []
+        results.append({
+            "id": str(track.get("id", "")),
+            "name": track.get("name") or "Unknown track",
+            "artist": track.get("artist_name") or "Unknown artist",
+            "album": track.get("album_name") or "",
+            "image": track.get("album_image") or track.get("image") or "",
+            "audio": track.get("audio") or "",
+            "duration": track.get("duration") or 0,
+            "license": licenses,
+            "source": "Jamendo",
+            "source_url": track.get("shareurl") or "",
+        })
+    return results
+
+
+@app.get("/api/catalog")
+async def catalog(section: str = "popular", genre: str = "", offset: int = 0):
+    if not JAMENDO_CLIENT_ID:
+        raise HTTPException(503, "Music catalog is not configured yet")
+
+    genres = {
+        "hiphop": "hiphop", "trap": "hiphop", "electronic": "electronic",
+        "ambient": "ambient", "indie": "indie", "rnb": "rnb",
+        "rock": "rock", "pop": "pop", "jazz": "jazz",
+        "chillout": "chillout", "metal": "metal", "house": "house",
+    }
+    params = {
+        "client_id": JAMENDO_CLIENT_ID,
+        "format": "json",
+        "limit": 20,
+        "offset": max(0, min(offset, 500)),
+        "include": "licenses",
+        "audioformat": "mp32",
+        "type": "single albumtrack",
+    }
+
+    if section == "new":
+        params["order"] = "releasedate_desc"
+    elif section == "featured":
+        params.update({"featured": "1", "tags": "pop", "groupby": "artist_id",
+                       "boost": "popularity_month"})
+    elif section == "genre":
+        tag = genres.get(genre.lower())
+        if not tag:
+            raise HTTPException(400, "Unsupported genre")
+        params.update({"fuzzytags": tag, "boost": "popularity_month"})
+    else:
+        params["order"] = "popularity_month"
+
+    async with httpx.AsyncClient(timeout=25) as client:
+        response = await client.get("https://api.jamendo.com/v3.0/tracks/", params=params)
+        response.raise_for_status()
+        payload = response.json()
+
+    return {"results": normalize_tracks(payload.get("results", [])),
+            "section": section, "genre": genre, "offset": params["offset"]}
+
+
 @app.get("/api/search")
+
 async def search_tracks(q: str):
     if not JAMENDO_CLIENT_ID:
         raise HTTPException(503, "Music catalog is not configured yet")
@@ -45,24 +108,7 @@ async def search_tracks(q: str):
         response.raise_for_status()
         payload = response.json()
 
-    results = []
-    for track in payload.get("results", []):
-        # Keep the license metadata visible to the app; do not assume every
-        # Creative Commons license permits every use.
-        licenses = track.get("licenses") or []
-        results.append({
-            "id": str(track.get("id", "")),
-            "name": track.get("name") or "Unknown track",
-            "artist": track.get("artist_name") or "Unknown artist",
-            "album": track.get("album_name") or "",
-            "image": track.get("album_image") or track.get("image") or "",
-            "audio": track.get("audio") or "",
-            "duration": track.get("duration") or 0,
-            "license": licenses,
-            "source": "Jamendo",
-            "source_url": track.get("shareurl") or "",
-        })
-    return {"results": results}
+    results = normalize_tracks(payload.get("results", []))\n    return {"results": results}
 
 
 async def telegram_call(method: str, payload: dict):
