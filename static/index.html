@@ -2,108 +2,88 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>ONC TAPES</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#151515;--muted:#929292;--red:#e53945}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:24px 18px 150px}
-header{display:flex;justify-content:space-between;margin-bottom:30px}
-.logo{font-size:21px;font-weight:850;letter-spacing:2px}
-.tag{color:var(--muted);font-size:11px}
-h1{font-size:30px;line-height:1.1;margin:22px 0 8px}
-p{color:var(--muted)}
-input{width:100%;padding:16px;border:1px solid #303030;border-radius:14px;background:#171717;color:white;font-size:16px}
-.section{margin-top:28px}
-#results{display:grid;gap:10px;margin-top:16px}
-.track{display:flex;align-items:center;gap:12px;background:var(--panel);padding:10px;border-radius:14px}
-.cover{width:58px;height:58px;border-radius:9px;object-fit:cover;background:#282828}
-.meta{min-width:0;flex:1}
-.name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.artist{color:var(--muted);font-size:13px;margin-top:4px}
-button{border:0;background:var(--red);color:white;border-radius:999px;padding:11px 15px;font-weight:700}
-.small{font-size:11px;color:var(--muted);margin-top:5px}
-.empty{color:var(--muted);padding:22px 4px;text-align:center}
-.player{position:fixed;bottom:0;left:0;right:0;background:#171717f2;border-top:1px solid #303030;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}
-.player-inner{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center}
-.now{min-width:0;flex:1}
-audio{width:100%;height:34px;margin-top:6px}
-.notice{font-size:12px;color:#aaa;margin-top:18px}
+:root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--red:#e52d3b;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}main{max-width:900px;margin:auto;padding:20px 18px 190px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo i{color:var(--red);font-style:normal}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}h1{font-size:clamp(30px,7vw,46px);line-height:1.04;letter-spacing:-1.6px;margin:12px 0 8px}h2{font-size:21px;margin:0 0 14px;letter-spacing:-.4px}.sub{color:var(--muted);margin:0 0 24px}.page{display:none}.page.active{display:block}.hero{padding:25px 22px;border:1px solid #292929;border-radius:22px;background:radial-gradient(ellipse at 85% 20%,#64151d 0,transparent 48%),linear-gradient(135deg,#1b1b1b,#101010);margin-bottom:28px}.hero p{color:#c1c1c1;margin:0}.hero .eyebrow{color:#e5a0a5}.hero-mark{font-size:12px;color:#d9d9d9;letter-spacing:3px;margin-top:24px}.searchbox{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:0 15px;margin:16px 0}.searchbox span{color:var(--muted);font-size:19px}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:white;padding:15px 0;font-size:15px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid #333;background:#151515;color:#ddd;padding:9px 14px;border-radius:999px;font-size:13px}.chip:active,.chip:hover{border-color:var(--red);color:white}.section{margin-top:27px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-head h2{margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:110px;border:1px solid var(--line);border-radius:17px;padding:16px;background:linear-gradient(145deg,#222,#121212);text-align:left;color:white}.tile b{display:block;font-size:16px;margin-bottom:5px}.tile span{font-size:12px;color:var(--muted)}.track-list{display:grid;gap:9px}.track{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid #202020;border-radius:15px;padding:10px;min-width:0}.cover{width:54px;height:54px;flex:none;object-fit:cover;border-radius:10px;background:#282828}.meta{min-width:0;flex:1}.name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.artist{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}.source{font-size:10px;color:#777;margin-top:3px}.iconbtn{width:38px;height:38px;flex:none;border:1px solid #333;border-radius:50%;background:#202020;color:white}.iconbtn.play{background:var(--red);border-color:var(--red)}.iconbtn.liked{color:#ff5965;border-color:#703039}.empty{color:var(--muted);text-align:center;padding:30px 12px;border:1px dashed #303030;border-radius:15px}.primary{border:0;background:var(--red);color:white;border-radius:999px;padding:11px 17px;font-weight:700}.secondary{border:1px solid #393939;background:#1a1a1a;color:white;border-radius:999px;padding:10px 15px}.profile-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.stat{background:#1d1d1d;padding:13px 8px;border-radius:12px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.playlist-form{display:flex;gap:8px;margin:14px 0}.playlist-form input{min-width:0;flex:1;background:#171717;border:1px solid #333;border-radius:12px;padding:12px;color:white;outline:none}.playlist{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:14px;margin-top:9px}.player{position:fixed;z-index:5;bottom:67px;left:0;right:0;background:#171717f5;border-top:1px solid #303030;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.player-inner{max-width:900px;margin:auto;display:flex;align-items:center;gap:11px}.now{min-width:0;flex:1}.now .name{font-size:13px}.now .artist{font-size:11px}.player audio{width:100%;height:28px;margin-top:4px}.nav{position:fixed;z-index:6;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#101010f7;border-top:1px solid #292929;padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.nav button{border:0;background:none;color:#858585;font-size:10px;padding:5px 2px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:white}.nav button.active span{color:var(--red)}.license-note{font-size:11px;color:#777;margin-top:24px;line-height:1.5}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#242424;border:1px solid #444;padding:10px 15px;border-radius:12px;z-index:10;display:none;font-size:13px}
+@media(min-width:650px){main{padding-top:30px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:34px}.player{bottom:0;padding-bottom:12px}.nav{top:0;bottom:auto;left:auto;right:max(calc((100vw - 900px)/2 + 18px),18px);width:auto;border:0;background:transparent;display:flex;gap:16px;padding:22px}.nav button{font-size:12px}.nav button span{display:none}main{padding-top:78px}}
 </style>
 </head>
 <body>
+<div class="toast" id="toast"></div>
 <main>
-<header>
-<div class="logo">ONC<span style="color:var(--red)">.</span> TAPES</div>
-<div class="tag">INDEPENDENT MUSIC</div>
-</header>
-<h1>Your music.<br>Your frequency.</h1>
-<p>Discover independent music.</p>
-<div class="section">
-<input id="query" type="search" placeholder="Трек, исполнитель или жанр…">
-<div id="results"><div class="empty">Введи название трека или исполнителя</div></div>
-</div>
-<div class="notice">Music catalog powered by Jamendo. Track licenses may vary.</div>
+<header class="top"><div class="logo">ONC<i>.</i> TAPES</div><div class="eyebrow">INDEPENDENT SOUND</div></header>
+
+<section class="page active" id="home">
+<div class="hero"><div class="eyebrow">WELCOME TO ONC TAPES</div><h1>Твоя музыка.<br>Твоя частота.</h1><p>Открывай независимых артистов и собирай свою коллекцию.</p><div class="hero-mark">PLAY WHAT YOU FEEL</div></div>
+<div class="section"><div class="section-head"><h2>Быстрый поиск</h2></div><div class="searchbox"><span>⌕</span><input id="homeQuery" placeholder="Трек, исполнитель или жанр…" autocomplete="off"></div></div>
+<div class="section"><div class="section-head"><h2>Исследуй</h2></div><div class="grid">
+<button class="tile" data-search="hip hop"><b>Hip-hop</b><span>Ритм и характер</span></button>
+<button class="tile" data-search="electronic"><b>Electronic</b><span>Звук будущего</span></button>
+<button class="tile" data-search="ambient"><b>Ambient</b><span>Поймай атмосферу</span></button>
+<button class="tile" data-search="indie rock"><b>Indie</b><span>За пределами мейнстрима</span></button>
+<button class="tile" data-search="trap"><b>Trap</b><span>808 и бас</span></button>
+<button class="tile" data-search="rnb"><b>R&B</b><span>Мягкий вайб</span></button>
+</div></div>
+<div class="section"><div class="section-head"><h2>Недавно слушал</h2><button class="secondary" id="historyLink">Вся история</button></div><div id="homeHistory" class="track-list"><div class="empty">Здесь появятся твои прослушивания</div></div></div>
+</section>
+
+<section class="page" id="search">
+<h1>Поиск</h1><p class="sub">Найди трек или открой для себя что-то новое.</p>
+<div class="searchbox"><span>⌕</span><input id="searchQuery" placeholder="Что хочешь послушать?" autocomplete="off"></div>
+<div class="chips"><button class="chip" data-search="hip hop">Hip-hop</button><button class="chip" data-search="trap">Trap</button><button class="chip" data-search="electronic">Electronic</button><button class="chip" data-search="ambient">Ambient</button><button class="chip" data-search="indie">Indie</button></div>
+<div class="section"><div class="section-head"><h2 id="searchHeading">Результаты</h2><span class="muted" id="resultCount"></span></div><div id="results" class="track-list"><div class="empty">Введи название трека или исполнителя</div></div></div>
+</section>
+
+<section class="page" id="library">
+<h1>Моя музыка</h1><p class="sub">Твоя коллекция в одном месте.</p>
+<div class="section"><div class="section-head"><h2>Избранное</h2><span class="muted" id="favCount">0 треков</span></div><div id="favorites" class="track-list"><div class="empty">Пока ничего нет. Нажми ♡ рядом с треком.</div></div></div>
+<div class="section"><div class="section-head"><h2>Плейлисты</h2></div><form class="playlist-form" id="playlistForm"><input id="playlistName" maxlength="35" placeholder="Название плейлиста"><button class="primary">Создать</button></form><div id="playlists"></div></div>
+<div class="section"><div class="section-head"><h2>История</h2><button class="secondary" id="clearHistory">Очистить</button></div><div id="history" class="track-list"><div class="empty">История пока пуста</div></div></div>
+</section>
+
+<section class="page" id="profile">
+<h1>Профиль</h1><p class="sub">Твоё пространство ONC TAPES.</p>
+<div class="profile-card"><div class="eyebrow">LISTENER</div><h2 style="margin:7px 0 0">Music is personal.</h2><div class="stats"><div class="stat"><b id="statFav">0</b><span>Избранное</span></div><div class="stat"><b id="statHistory">0</b><span>Прослушано</span></div><div class="stat"><b id="statLists">0</b><span>Плейлисты</span></div></div></div>
+<div class="profile-card"><b>О проекте</b><p class="muted">ONC TAPES — музыкальный проект для поиска и прослушивания независимой музыки.</p><p class="muted">Каталог сейчас работает через Jamendo. Коммерческие релизы известных артистов появятся только при наличии легального источника и разрешения на воспроизведение.</p></div>
+</section>
+<div class="license-note">Каталог предоставлен Jamendo. Условия лицензирования различаются для отдельных записей. Избранное, история и плейлисты сохраняются локально в этом браузере и пока не синхронизируются между устройствами.</div>
 </main>
-<div class="player">
-<div class="player-inner">
-<div class="now">
-<div class="name" id="nowName">Ничего не играет</div>
-<div class="artist" id="nowArtist">Выбери трек из поиска</div>
-<audio id="audio" controls preload="none"></audio>
-</div>
-</div>
-</div>
+
+<div class="player"><div class="player-inner"><img class="cover" id="nowCover" alt="" src=""><div class="now"><div class="name" id="nowName">Ничего не играет</div><div class="artist" id="nowArtist">Выбери трек из каталога</div><audio id="audio" controls preload="none"></audio></div></div></div>
+<nav class="nav"><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="search"><span>⌕</span>Поиск</button><button data-page="library"><span>♫</span>Моя музыка</button><button data-page="profile"><span>◉</span>Профиль</button></nav>
+
 <script>
-const query=document.getElementById('query');
-const results=document.getElementById('results');
-const audio=document.getElementById('audio');
-let debounce;
-function esc(s){
-return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-async function search(q){
-if(q.trim().length<2){
-results.innerHTML='<div class="empty">Введи минимум два символа</div>';
-return;
-}
-results.innerHTML='<div class="empty">Ищем музыку…</div>';
-try{
-const r=await fetch('/api/search?q='+encodeURIComponent(q));
-const data=await r.json();
-if(!r.ok)throw new Error(data.detail||'Ошибка поиска');
-if(!data.results.length){
-results.innerHTML='<div class="empty">Ничего не найдено</div>';
-return;
-}
-results.innerHTML=data.results.map((t,i)=>`
-<div class="track">
-<img class="cover" src="${esc(t.image)}" alt="">
-<div class="meta">
-<div class="name">${esc(t.name)}</div>
-<div class="artist">${esc(t.artist)}</div>
-<div class="small">Источник: ${esc(t.source)}</div>
-</div>
-<button data-index="${i}">▶</button>
-</div>`).join('');
-[...results.querySelectorAll('button')].forEach(b=>b.addEventListener('click',()=>{
-const t=data.results[Number(b.dataset.index)];
-if(!t.audio)return;
-audio.src=t.audio;
-document.getElementById('nowName').textContent=t.name;
-document.getElementById('nowArtist').textContent=t.artist;
-audio.play().catch(()=>alert('Не удалось запустить трек'));
-}));
-}catch(e){
-results.innerHTML='<div class="empty">'+esc(e.message)+'</div>';
-}
-}
-query.addEventListener('input',()=>{
-clearTimeout(debounce);
-debounce=setTimeout(()=>search(query.value),400);
-});
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+let currentResults=[];
+let debounceTimer;
+let favorites=load('onc_favorites',[]);
+let history=load('onc_history',[]);
+let playlists=load('onc_playlists',[]);
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function save(){localStorage.setItem('onc_favorites',JSON.stringify(favorites));localStorage.setItem('onc_history',JSON.stringify(history));localStorage.setItem('onc_playlists',JSON.stringify(playlists))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function page(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='library')renderLibrary();if(name==='profile')renderProfile();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+$('historyLink').onclick=()=>page('library');
+function trackCard(t,withFav=true){const liked=favorites.some(x=>x.id===t.id);return '<div class="track"><img class="cover" src="'+esc(t.image||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="meta"><div class="name">'+esc(t.name)+'</div><div class="artist">'+esc(t.artist)+'</div><div class="source">'+esc(t.source||'Jamendo')+'</div></div>'+(withFav?'<button class="iconbtn '+(liked?'liked':'')+'" data-fav="'+esc(t.id)+'" aria-label="Избранное">'+(liked?'♥':'♡')+'</button>':'')+'<button class="iconbtn play" data-play="'+esc(t.id)+'" aria-label="Слушать">▶</button></div>'}
+function renderTracks(container,items,empty,withFav=true){container.innerHTML=items.length?items.map(t=>trackCard(t,withFav)).join(''):'<div class="empty">'+empty+'</div>';container.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playTrack(items.find(t=>t.id===b.dataset.play)));container.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFavorite(items.find(t=>t.id===b.dataset.fav)))}
+function playTrack(t){if(!t||!t.audio){toast('У этого трека нет доступного аудио');return}audio.src=t.audio;$('nowName').textContent=t.name;$('nowArtist').textContent=t.artist;$('nowCover').src=t.image||'';audio.play().catch(()=>toast('Не удалось запустить воспроизведение'));history=[t,...history.filter(x=>x.id!==t.id)].slice(0,60);save();renderHomeHistory();renderProfile()}
+function toggleFavorite(t){if(!t)return;const i=favorites.findIndex(x=>x.id===t.id);if(i>=0){favorites.splice(i,1);toast('Удалено из избранного')}else{favorites.unshift(t);toast('Добавлено в избранное')}save();renderLibrary();if(currentResults.length)renderTracks($('results'),currentResults,'Ничего не найдено');}
+async function search(q,fromHome=false){q=q.trim();if(q.length<2){if(!fromHome)$('results').innerHTML='<div class="empty">Введи минимум два символа</div>';return}page('search');$('searchQuery').value=q;$('searchHeading').textContent='Ищем: '+q;$('resultCount').textContent='';$('results').innerHTML='<div class="empty">Ищем музыку…</div>';try{const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();if(!r.ok)throw new Error(d.detail||'Ошибка поиска');currentResults=d.results||[];$('searchHeading').textContent='Результаты поиска';$('resultCount').textContent=currentResults.length+' треков';renderTracks($('results'),currentResults,'Ничего не найдено. Попробуй другой запрос.')}catch(e){$('results').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+$('searchQuery').addEventListener('input',()=>{clearTimeout(debounceTimer);const q=$('searchQuery').value;debounceTimer=setTimeout(()=>{if(q.trim().length>=2)search(q)},450)});
+$('homeQuery').addEventListener('keydown',e=>{if(e.key==='Enter')search(e.target.value,true)});
+document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>search(b.dataset.search)));
+function renderHomeHistory(){renderTracks($('homeHistory'),history.slice(0,3),'Здесь появятся твои прослушивания',false)}
+function renderLibrary(){ $('favCount').textContent=favorites.length+' треков';renderTracks($('favorites'),favorites,'Пока ничего нет. Нажми ♡ рядом с треком.');renderTracks($('history'),history,'История пока пуста',false);$('playlists').innerHTML=playlists.length?playlists.map((p,i)=>'<div class="playlist"><div><b>'+esc(p.name)+'</b><div class="muted">'+p.tracks.length+' треков</div></div><button class="secondary" data-del-list="'+i+'">Удалить</button></div>').join(''):'<div class="empty">Создай первый плейлист</div>';$('playlists').querySelectorAll('[data-del-list]').forEach(b=>b.onclick=()=>{playlists.splice(Number(b.dataset.delList),1);save();renderLibrary();renderProfile()})}
+$('playlistForm').onsubmit=e=>{e.preventDefault();const n=$('playlistName').value.trim();if(!n)return;playlists.push({name:n,tracks:[]});$('playlistName').value='';save();renderLibrary();renderProfile();toast('Плейлист создан')};
+$('clearHistory').onclick=()=>{history=[];save();renderLibrary();renderHomeHistory();renderProfile();toast('История очищена')};
+function renderProfile(){$('statFav').textContent=favorites.length;$('statHistory').textContent=history.length;$('statLists').textContent=playlists.length}
+renderHomeHistory();renderLibrary();renderProfile();
 </script>
 </body>
 </html>
